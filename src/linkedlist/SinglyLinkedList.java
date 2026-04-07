@@ -97,7 +97,6 @@ public class SinglyLinkedList
     }
 
 
-
     public void deleteAtIndex(int index)
     {
         if (index < 1 || index > size)
