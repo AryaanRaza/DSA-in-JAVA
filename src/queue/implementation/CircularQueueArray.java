@@ -1,8 +1,8 @@
-package queue;
+package queue.implementation;
 
 import java.util.Scanner;
 
-public class LinearQueueArray
+public class CircularQueueArray
 {
     private int[] arr;
     private int front;
@@ -10,51 +10,53 @@ public class LinearQueueArray
     private int capacity;
 
     //Constructor
-    public LinearQueueArray(int size)
+    public CircularQueueArray(int size)
     {
-        arr = new int[size];
+        if (size < 2)
+        {
+            throw new IllegalArgumentException("Size must be at least 2 for circular queue.");
+        }
+        arr = new int[size+1];
         capacity = size;
-        front = -1;
-        rear = -1;
+        front = 0;
+        rear = 0;
     }
 
-    // Check if queue is empty
     public boolean isEmpty()
     {
-        return rear == front && front == -1;
+        return rear == front;
     }
 
-    // Check if queue is full
     public boolean isFull()
     {
-        return rear == capacity - 1;
+        return (rear + 1) % capacity == front;
     }
 
-    // Enqueue operation
+
     void enqueue(int data)
     {
         if (isFull())
         {
-            System.out.print("\nThe Queue is full");
+            System.out.print("\nQueue is Full");
         }
         else
         {
-            arr[++rear] = data;
-            System.out.print("\nEnqueued element : " + data);
+            rear = (rear + 1) % capacity;
+            arr[rear] = data;
         }
     }
 
-    // Dequeue operation
-    int dequeue()
+    void dequeue()
     {
         if (isEmpty())
         {
-            System.out.print("\nQueue is empty");
-            return -1;
+            System.out.print("\nQueue is Empty");
+
         }
         else
         {
-            return arr[++front];
+            front = (front + 1) % capacity;
+
         }
     }
 
@@ -67,7 +69,7 @@ public class LinearQueueArray
             return -1;
         }
 
-        return arr[front];
+        return arr[(front + 1) % capacity];
     }
 
     // Display queue
@@ -80,10 +82,18 @@ public class LinearQueueArray
         }
 
         System.out.print("Queue elements (front → rear): ");
-        for (int i = front; i <= rear; i++)
+
+        int i = (front + 1) % capacity;
+
+        while (true)
         {
             System.out.print(arr[i] + " ");
+
+            if (i == rear) break;
+
+            i = (i + 1) % capacity;
         }
+
         System.out.println();
     }
 
@@ -93,7 +103,7 @@ public class LinearQueueArray
         Scanner sc = new Scanner(System.in);
         System.out.print("\nEnter the size of queue : ");
         int size = sc.nextInt();
-        LinearQueueArray queue = new LinearQueueArray(size);
+        CircularQueueArray queue = new CircularQueueArray(size);
 
         boolean exit = false;
 
@@ -121,7 +131,5 @@ public class LinearQueueArray
         sc.close();
     }
 
+
 }
-
-
-

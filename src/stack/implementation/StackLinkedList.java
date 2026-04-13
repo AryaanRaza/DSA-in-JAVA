@@ -1,4 +1,4 @@
-package stack;
+package stack.implementation;
 
 import java.util.Scanner;
 
